@@ -17,7 +17,7 @@ The core problem is straightforward: a docked autonomous drone can patrol a prop
 
 *(Show the top KPI strip, Executive Summary, and Cross-Frame Entity Memory panel on the right.)*
 
-"Right now we're looking at the **24-Hour Property Patrol** scenario. Across the top, we see 10 indexed frames, 3 alerts, 2 high or critical alerts, and 6 tracked entities.
+"Right now we're looking at the **24-Hour Property Patrol** scenario. Across the top, we see 10 indexed frames, 3 alerts, 2 high or critical alerts, and 7 tracked entities.
 
 Right below that is the **one-sentence executive summary** generated from the full patrol: it immediately tells the property owner what happened—how many entities were tracked, the lead recurring entity, and the most urgent alert—followed by deduplicated **Recommended Actions**.
 
@@ -35,7 +35,7 @@ If an operator wants to see all truck activity, I can type `Ford F150` and hit *
 
 Let me hit **Reset** and filter by time window instead—say `08:00` to `12:00`—and we get only the morning patrol frames.
 
-Now I'll reset and toggle **Alerts only**. This isolates the two midnight thermal frames at `00:01` and `00:04` where an unidentified person is loitering near the main gate and testing the latch. Notice that because the agent tracks consecutive loitering streaks per zone, it escalates the second frame from **HIGH** to **CRITICAL** and recommends switching to thermal zoom and issuing an audio warning."
+Now I'll set the time window to `00:00` to `00:59` and toggle **Alerts only**. This isolates the two midnight thermal frames at `00:01` and `00:04` where an unidentified person is loitering near the main gate and testing the latch. Notice that because the agent tracks consecutive loitering streaks per zone, it escalates the second frame from **HIGH** to **CRITICAL** and recommends switching to thermal zoom and issuing an audio warning."
 
 ---
 
