@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drone Security Analyst Agent</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="status-dot"></div>
+      <div>
+        <h1>Drone Security Analyst Agent</h1>
+        <p class="subtitle">Docked Autonomous Patrol &bull; Telemetry + Frame-by-Frame Index</p>
+      </div>
+    </div>
+    <div class="controls">
+      <select id="scenarioSelect" aria-label="Select Patrol Scenario"></select>
+      <button id="runScenarioBtn" class="btn btn-primary">Run Patrol</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Strip -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Indexed Frames</span>
+        <strong id="kpiFrames" class="kpi-value">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Total Alerts</span>
+        <strong id="kpiAlerts" class="kpi-value">0</strong>
+      </div>
+      <div class="kpi-card kpi-danger">
+        <span class="kpi-label">High / Critical</span>
+        <strong id="kpiCritical" class="kpi-value">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Tracked Entities</span>
+        <strong id="kpiEntities" class="kpi-value">0</strong>
+      </div>
+    </section>
+
+    <!-- One-Sentence Patrol Summary & Recommendations -->
+    <section class="panel summary-panel">
+      <div class="panel-header">
+        <h2>Patrol Executive Summary</h2>
+        <span id="scenarioBadge" class="badge">patrol_24h</span>
+      </div>
+      <p id="oneSentenceSummary" class="summary-text">Loading patrol summary...</p>
+      <div class="recs-block">
+        <h3>Recommended Actions</h3>
+        <ul id="recommendationsList" class="recs-list"></ul>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace -->
+    <section class="workspace-grid">
+      <!-- Left: Frame-by-Frame Index & Search -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Frame-by-Frame Index &amp; Event Logs</h2>
+          <span id="frameCountLabel" class="muted">0 frames</span>
+        </div>
+
+        <form id="searchForm" class="search-bar">
+          <input type="text" id="searchQuery" placeholder="Search frames (e.g. truck, Ford F150, loitering, gate)..." />
+          <input type="text" id="filterLocation" placeholder="Zone (e.g. main_gate)" />
+          <input type="text" id="filterStart" placeholder="From HH:MM" class="time-input" />
+          <input type="text" id="filterEnd" placeholder="To HH:MM" class="time-input" />
+          <label class="checkbox-label">
+            <input type="checkbox" id="filterAlertsOnly" /> Alerts only
+          </label>
+          <button type="submit" class="btn btn-secondary">Query</button>
+          <button type="button" id="resetQueryBtn" class="btn btn-ghost">Reset</button>
+        </form>
+
+        <div id="framesList" class="frames-list"></div>
+      </div>
+
+      <!-- Right: Alerts, Entity Memory, Q&A, Live Frame Injection -->
+      <div class="side-column">
+        <!-- Alerts -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Security &amp; Safety Alerts</h2>
+          </div>
+          <div id="alertsList" class="alerts-list"></div>
+        </div>
+
+        <!-- Follow-up Q&A -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Ask the Analyst Agent</h2>
+          </div>
+          <div class="quick-chips">
+            <button class="chip" data-q="What objects were in the video?">What objects were in the video?</button>
+            <button class="chip" data-q="How many times did the blue Ford F150 appear?">Blue Ford F150 count?</button>
+            <button class="chip" data-q="What alerts were raised at midnight?">Midnight alerts?</button>
+          </div>
+          <form id="qaForm" class="qa-form">
+            <input type="text" id="qaInput" placeholder="Ask a follow-up question..." required />
+            <button type="submit" class="btn btn-primary">Ask</button>
+          </form>
+          <div id="qaAnswerBox" class="qa-answer hidden"></div>
+        </div>
+
+        <!-- Recurring Entities -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Cross-Frame Entity Memory</h2>
+          </div>
+          <div id="entitiesList" class="entities-list"></div>
+        </div>
+
+        <!-- Inject Live Frame -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Inject Live Frame + Telemetry</h2>
+          </div>
+          <form id="injectForm" class="inject-form">
+            <input type="text" id="injDesc" placeholder="Frame description (e.g. Person loitering near main gate)" required />
+            <div class="inject-row">
+              <input type="text" id="injTime" value="00:12" placeholder="HH:MM" required />
+              <input type="text" id="injLoc" value="main_gate" placeholder="Zone" required />
+              <input type="number" id="injBatt" value="50" min="0" max="100" placeholder="Battery %" required />
+            </div>
+            <button type="submit" class="btn btn-secondary">Process &amp; Index Frame</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
